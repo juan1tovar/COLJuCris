@@ -20,7 +20,9 @@ column_design_factors = {'defConc': 0.003,  # Ɛ  deformación unitaria de falla
 iteration_limit = {'ia': 100,  # iteraciones por ángulo
                    'ic': 50,   # iteraciones por profundidad c
                    'ip': 100,   # iteraciones por ángulo y c
+                   'ies': 100,  # iteraciones de deformación del acero, por ángulo y c en buscar_punto_with_fi
+                   'infat': 100,  # iteraciones de Newton en n_fatcircle
                    'errC': 0.0001,  # error máximo para profundidad c
                    'errA': 0.01,    # error máximo para el ángulo
-                   'errP': 0.0005   # error máximo para fuerza P = errP*Ag*f'c
+                   'errP': 0.00011428571428571429  # error máximo P [kN] = errP*Ag*f'c
                    }

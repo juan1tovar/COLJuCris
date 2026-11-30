@@ -29,7 +29,11 @@ class solicitation():
 # Ínide de sobreessfuerzo a flexocompresión
 def indice_flco(sec, sol, fic=vcc['ficomp'], fit=vcc['fitracc'],
                 ec=vcc['defConc'], et=vcc['deftrac'], alfa=vcc['alfa']):
-    a, c = s.buscar_punto(sec, sol.P, sol.Mx, sol.My)
+    punto = s.buscar_punto(sec, sol.P, sol.Mx, sol.My)
+    if isinstance(punto, s.AxialResult):
+        return sol.P/punto.phi_P
+    a, c = punto.angulo, punto.c
     res = s.fi_result(sec, a, c, defConc=ec, deftrac=et,
                       ficomp=fic, fitracc=fit, alfa=alfa)
-    return (sol.Mx**2 + sol.My**2)**0.5 / (res[1]**2 + res[2]**2)**0.5
+    return ((sol.Mx**2 + sol.My**2)**0.5
+            / (res.phi_FxX**2 + res.phi_FxY**2)**0.5)

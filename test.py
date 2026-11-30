@@ -1,6 +1,4 @@
 # !D:\Coding\Proyectos\COLJuCris\venv\Scripts\python.exe
-import sys
-import debugexc
 import numpy as np
 import Seccion as s
 # from Seccion import calc_ang
@@ -11,7 +9,6 @@ import public_data as pd
 # import design_col as dc
 
 
-sys.excepthook = debugexc.info
 vcc = pd.column_design_factors
 
 Fc = 21
@@ -51,27 +48,27 @@ sec.set_ref_sim(2, 3, var1, var2, varf,
 # print(angulo, c)
 # breakpoint()
 res = s.result_conc(sec, -4.448965545, 0.306521003568861)
+pmm = np.array(curvas.vertical(sec, angulo))
 print('res', res)
 # fires = sec.fi_result(angulo, c)
 # print(fires)
 # print(calc_ang(fires[1], fires[2]))
 # print(calc_d(sec, angulo))
-graf3D = graficas.grafica(is_3D=True)
 # ventana = interface.tkwindow(graf)
-pmm = np.array(curvas.vertical(sec, angulo))
-graf3D.addPMM(pmm, str(angulo)+'°')
-graf3D.show()
-# grafver = graficas.grafica(is_3D=False)
-# grafver.addPM(pmm, str(angulo)+'°')
-# grafver.show()
-# grafhor = graficas.grafica(is_3D=False)
-# parlem = np.array(curvas.horizontal(sec, Pu, metodo='fatcircle'))
-# grafhor.add2D(parlem, "parlem")
-# solici = np.array(curvas.horizontal(sec, Pu, metodo='ang_sol'))
-# grafhor.add2D(solici, "ang sol")
-# column = np.array(curvas.horizontal(sec, Pu, metodo='ang_eje'))
-# grafhor.add2D(column, "ang_col")
-# grafhor.show()
+# graf3D = graficas.grafica(is_3D=True)
+# graf3D.addPMM(pmm, str(angulo)+'°')
+# graf3D.show()
+grafver = graficas.grafica(is_3D=False)
+grafver.addPM(pmm, str(angulo)+'°')
+grafver.show()
+grafhor = graficas.grafica(is_3D=False)
+parlem = np.array(curvas.horizontal(sec, Pu, metodo='fatcircle'))
+grafhor.add2D(parlem, "parlem")
+solici = np.array(curvas.horizontal(sec, Pu, metodo='ang_sol'))
+grafhor.add2D(solici, "ang sol")
+column = np.array(curvas.horizontal(sec, Pu, metodo='ang_eje'))
+grafhor.add2D(column, "ang_col")
+grafhor.show()
 
 # print(*grafhor.axe.lines)
 # grafhor.axe.lines[0].remove()

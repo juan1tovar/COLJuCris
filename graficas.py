@@ -5,7 +5,6 @@ import matplotlib.pyplot as plt
 import numpy as np
 from copy import copy
 
-matplotlib.use("TkAgg")
 matplotlib.rc('axes', edgecolor='blue', facecolor='314c73', grid=True)
 # matplotlib.rc('axes', labelcolor='#D4DCEE')  # compila bien pero no tiene efecto
 matplotlib.rc('grid', linestyle='--', alpha=0.65)
